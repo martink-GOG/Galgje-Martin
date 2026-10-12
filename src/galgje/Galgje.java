@@ -16,7 +16,7 @@ public class Galgje {
 		String[] gerradenLetters = new String[letterVanWoord.length];
 		ArrayList<String> geprobeerdenLetters = new ArrayList<>();
 		String feedback = "";
-		String poging;
+		String poging ="";
 		int foutenPoging = 0;
 		int controle = 0;
 		String[] tekening= new String[8];
@@ -26,12 +26,13 @@ public class Galgje {
     	tekening[3] =" ";
     	tekening[4] =" ";
     	tekening[5] =" ";
-    	tekening[6] ="  ";
+    	tekening[6] =" ";
     	tekening[7] ="----------------";
 		
 //		woord radom generation
-//		for testing
+//			for testing
 		System.out.println(woord);
+//			/for testing
 		for (int idx = 0; idx < woord.length(); idx = idx + 1) {
 			letterVanWoord[idx] = Character.toString(woord.charAt(idx));
 		}
@@ -44,7 +45,7 @@ public class Galgje {
 		do {
 //user in put
 			do {
-//				tekenign van galgje om 
+//				tekenign van galgje om levens te laten zien
 				switch (foutenPoging) {
 	    		case 10:
 	    			tekening[5] ="   |	/\\";
@@ -91,7 +92,10 @@ public class Galgje {
 				
 				System.out.println("je hebt " + foutenPoging + " fouten");
 				System.out.println("vul in een letter");
-				poging = sc.next();
+				try {poging = sc.next();
+				}catch(Exception e) 
+				{System.out.println("wrong input");}
+				
 
 				if (geprobeerdenLetters.contains(poging)) {
 					foutenPoging = foutenPoging + 1;
