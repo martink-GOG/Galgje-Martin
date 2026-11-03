@@ -9,6 +9,7 @@ public class Galgje {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 		Random num = new Random();
+		
 		String[] woorden = { "top", "kaas", "rood", "hoofd", "hoed", "glass","bakker" };
 		String woord = woorden[num.nextInt(woorden.length)];
 
@@ -94,7 +95,7 @@ public class Galgje {
 				System.out.println("vul in een letter");
 				try {poging = sc.next();
 				}catch(Exception e) 
-				{System.out.println("wrong input");}
+				{System.out.println("fouten input");}
 				
 
 				if (geprobeerdenLetters.contains(poging)) {
