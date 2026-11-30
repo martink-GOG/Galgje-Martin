@@ -20,7 +20,7 @@ public class Galgje {
 		String feedback = "";
 		String poging = "";
 		int foutenPoging = 0;
-		int controle = 0;
+//		int controle = 0;
 
 //		String[] tekening = new String[8];
 //		tekening[0] = " ";
@@ -145,26 +145,28 @@ public class Galgje {
 //			}
 			
 //			feedback
-			feedback = "";
-			for (int idx = 0; idx < letterVanWoord.length; idx = idx + 1) {
-				feedback = feedback + gerradenLetters[idx];
-			}
-			System.out.println(feedback);
+			
+			helper.feedbackVanPoging(feedback, letterVanWoord, gerradenLetters);
+//			feedback = "";
+//			for (int idx = 0; idx < letterVanWoord.length; idx = idx + 1) {
+//				feedback = feedback + gerradenLetters[idx];
+//			}
+//			System.out.println(feedback);
 
 		} while (foutenPoging < 10);
+		helper.endmessage(foutenPoging);
 		
-		if (foutenPoging == 12) {
-			System.out.println("je hebt gewonnen");
-		} else {
-//			foutenPoging++;
-			System.out.println(foutenPoging);
-			helper.tekenignVanLevens(foutenPoging);
-//			tekening[5] = "   |	/\\";
-//			for (int idx = 0; idx < tekening.length; idx++) {
-//				System.out.println(tekening[idx]);
-//			}
-			System.out.println("je hebt verloren");
-		}
+//		if (foutenPoging == 12) {
+//			System.out.println("je hebt gewonnen");
+//		} else {
+//			System.out.println(foutenPoging);
+//			helper.tekenignVanLevens(foutenPoging);
+////			tekening[5] = "   |	/\\";
+////			for (int idx = 0; idx < tekening.length; idx++) {
+////				System.out.println(tekening[idx]);
+////			}
+//			System.out.println("je hebt verloren");
+//		}
 		sc.close();
 
 	}

@@ -1,24 +1,13 @@
 package galgje;
 
-public class Helper extends Galgje{
+public class Helper extends Galgje {
 //	 private String[] tekening = new String[8];
-	 private String[]  tekening= { " "," "," "," "," "," "," ","----------------" };
-//	 public String tekeningMaken(){
-//		 tekening[0]=" ";
-//			tekening[1]=" ";
-//			tekening[2]=" ";
-//			tekening[3]=" ";
-//			tekening[4]=" ";
-//			tekening[5]=" ";
-//			tekening[6]=" ";
-//			tekening[7]="----------------";
-//	 }
-	
-	
+	private String[] tekening = { " ", " ", " ", " ", " ", " ", " ", "----------------" };
+	Helper helper = new Helper();
+//	 
 
 	public void tekenignVanLevens(int foutenPoging) {
-		
-		
+
 		switch (foutenPoging) {
 		case 10:
 			tekening[5] = "   |	/\\";
@@ -57,21 +46,25 @@ public class Helper extends Galgje{
 			tekening[5] = "   |";
 			tekening[6] = "   |";
 			break;
-		default:;}
+		default:
+			;
+		}
 
 		for (int idx = 0; idx < tekening.length; idx++) {
 			System.out.println(tekening[idx]);
 		}
 
-}
-	public int controllenOfLetterGoedIs(String poging, String[] letterVanWoord, String[] gerradenLetters, int foutenPoging ) {
+	}
+
+	public int controllenOfLetterGoedIs(String poging, String[] letterVanWoord, String[] gerradenLetters,
+			int foutenPoging) {
 		boolean zitLetterInWoord = false;
 		for (int idx = 0; idx < letterVanWoord.length; idx = idx + 1) {
 			if (letterVanWoord[idx].equals(poging)) {
 				zitLetterInWoord = true;
 			}
 		}
-		
+
 		if (zitLetterInWoord) {
 			for (int idx = 0; idx < letterVanWoord.length; idx = idx + 1) {
 				if (letterVanWoord[idx].equals(poging)) {
@@ -80,10 +73,12 @@ public class Helper extends Galgje{
 			}
 		} else {
 			foutenPoging = foutenPoging + 1;
-		}return foutenPoging;
-		
+		}
+		return foutenPoging;
+
 	}
-	public int winstControlle(String poging, String[] letterVanWoord, String[] gerradenLetters, int foutenPoging ) {
+
+	public int winstControlle(String poging, String[] letterVanWoord, String[] gerradenLetters, int foutenPoging) {
 		int controle = 0;
 		for (int idx = 0; idx < letterVanWoord.length; idx = idx + 1) {
 			if (gerradenLetters[idx].equals(letterVanWoord[idx])) {
@@ -98,4 +93,23 @@ public class Helper extends Galgje{
 		}
 		return foutenPoging;
 	}
+
+	public void feedbackVanPoging(String feedback, String[] letterVanWoord, String[] gerradenLetters) {
+		feedback = "";
+		for (int idx = 0; idx < letterVanWoord.length; idx = idx + 1) {
+			feedback = feedback + gerradenLetters[idx];
+		}
+		System.out.println(feedback);
+	}
+
+	public void endmessage(int foutenPoging) {
+		if (foutenPoging == 12) {
+			System.out.println("je hebt gewonnen");
+		} else {
+			System.out.println(foutenPoging);
+			helper.tekenignVanLevens(foutenPoging);
+			System.out.println("je hebt verloren");
+		}
+	}
+
 }
