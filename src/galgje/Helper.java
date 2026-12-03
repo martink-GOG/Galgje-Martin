@@ -6,22 +6,23 @@ import java.util.Scanner;
 public class Helper extends Galgje {
 	Random num = new Random();
 	Scanner sc = new Scanner(System.in);
-	
+
 	private String[] tekening = { " ", " ", " ", " ", " ", " ", " ", "----------------" };
 
-	 private String[] woorden = { "top", "kaas", "rood", "hoofd", "hoed", "glass", "bakker", "boek" };
+	private String[] woorden = { "top", "kaas", "rood", "hoofd", "hoed", "glass", "bakker", "boek" };
 	private String woord = woorden[num.nextInt(woorden.length)];
 
 	private String[] letterVanWoord = new String[woord.length()];
 	private String[] gerradenLetters = new String[letterVanWoord.length];
 	private String feedback = "";
-	
+	private String poging;
 	private String[] geldigenLetters = { "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p",
-			"q", "r", "s", "t", "x", "y", "z" };
-	public boolean testing = true;
+			"q", "r", "s", "t", "u", "v", "w", "x", "y", "z" };
+	private boolean testing = false;
 
-//	
-//	 
+	/**
+	 * in dezen functie wordt een woordt gekozen om te raden voor galgje
+	 */
 	public void woordRandomGeneratie() {
 //		woord radom generation
 //		for testing
@@ -39,6 +40,13 @@ public class Helper extends Galgje {
 		}
 	}
 
+	/**
+	 * dezen functie print een tekening in consol de tekening wordt aangepast door
+	 * het verhoogen van foutenPoging tot 10
+	 * 
+	 * @param foutenPoging kan een waarden van 1 t/m 10 gebruiken om de tekening aan
+	 *                     te passen
+	 */
 	public void tekenignVanLevens(int foutenPoging) {
 
 		switch (foutenPoging) {
@@ -88,12 +96,19 @@ public class Helper extends Galgje {
 		}
 
 	}
-	
-	public String pogingVanSpeler(String poging) {
+
+	/**
+	 * in dezen functie vraag ik een letter van het alfabet dit geeft de gebruker as
+	 * user input als user input geen geldig letter van het alfabet is dan vraagtie
+	 * op nieuw user input
+	 * 
+	 * @return poging dit is een geldigen letter van het alfabet
+	 */
+	public String pogingVanSpeler() {
 		boolean pogingGeldig = false;
 		try {
 			do {
-				
+
 				poging = sc.next();
 
 				poging = poging.toLowerCase();
@@ -106,16 +121,26 @@ public class Helper extends Galgje {
 
 					}
 				}
-				if(pogingGeldig == false) {
+				if (pogingGeldig == false) {
 					System.out.println("input is geen geldigen letter vul in een letter");
 				}
-				
+
 			} while (pogingGeldig == false);
 		} catch (Exception e) {
 			System.out.println("fouten input");
 		}
 		return poging;
 	}
+
+	/**
+	 * in dezen functie wordt er gecontrollerd of het letter dat gebruiker heeft in
+	 * gevuld in het woord zit
+	 * 
+	 * @param poging       dit is de geraden letter van de user
+	 * @param foutenPoging dit houd bij hoe vaak de user een fouten poging heeft
+	 *                     gedaan
+	 * @return return foutenPoging met de niuewen waarden
+	 */
 
 	public int controllenOfLetterGoedIs(String poging, int foutenPoging) {
 		boolean zitLetterInWoord = false;
@@ -138,7 +163,14 @@ public class Helper extends Galgje {
 
 	}
 
-	public int winstControlle(String poging, int foutenPoging) {
+	/**
+	 * in dezen functie wordt er gekeken of je gewonnen hebt
+	 * 
+	 * @param foutenPoging dit is hoe veel fouten poging er al zijn
+	 * @return foutenpoging als je gewonnen hebt returnt hij 12 dan wordt je
+	 */
+
+	public int winstControlle(int foutenPoging) {
 		int controle = 0;
 		for (int idx = 0; idx < letterVanWoord.length; idx = idx + 1) {
 			if (gerradenLetters[idx].equals(letterVanWoord[idx])) {
@@ -161,5 +193,4 @@ public class Helper extends Galgje {
 		}
 		System.out.println(feedback);
 	}
-
 }

@@ -2,7 +2,6 @@ package galgje;
 
 import java.util.ArrayList;
 
-
 public class Galgje {
 
 	public static void main(String[] args) {
@@ -13,10 +12,8 @@ public class Galgje {
 		String poging = "";
 		int foutenPoging = 0;
 
-
 //		woord radom generation
 		helper.woordRandomGeneratie();
-
 
 		do {
 //user in put
@@ -26,7 +23,7 @@ public class Galgje {
 
 				System.out.println("je hebt " + foutenPoging + " fouten");
 				System.out.println("vul in een letter");
-				poging=helper.pogingVanSpeler(poging);
+				poging = helper.pogingVanSpeler();
 //				
 
 				if (geprobeerdenLetters.contains(poging)) {
@@ -40,7 +37,7 @@ public class Galgje {
 //			controllen of letter goed is
 			foutenPoging = helper.controllenOfLetterGoedIs(poging, foutenPoging);
 //			winst controllen
-			foutenPoging = helper.winstControlle(poging, foutenPoging);
+			foutenPoging = helper.winstControlle(foutenPoging);
 //			feedback
 			helper.feedbackVanPoging();
 
