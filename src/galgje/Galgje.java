@@ -28,7 +28,9 @@ public class Galgje {
 
 				if (geprobeerdenLetters.contains(poging)) {
 					foutenPoging = foutenPoging + 1;
+					helper.feedbackVanPoging();
 				}
+				
 
 			} while (geprobeerdenLetters.contains(poging) && foutenPoging < 10);
 
