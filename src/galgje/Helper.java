@@ -1,5 +1,6 @@
 package galgje;
 
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -19,6 +20,9 @@ public class Helper extends Galgje {
 	private String[] geldigenLetters = { "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p",
 			"q", "r", "s", "t", "u", "v", "w", "x", "y", "z" };
 	private boolean testing = false;
+
+	private ArrayList<String> geprobeerdenLetters = new ArrayList<>();
+
 
 	/**
 	 * in dezen functie wordt een woordt gekozen om te raden voor galgje
@@ -94,6 +98,7 @@ public class Helper extends Galgje {
 		for (int idx = 0; idx < tekening.length; idx++) {
 			System.out.println(tekening[idx]);
 		}
+		System.out.println("je hebt " + foutenPoging + " fouten");
 
 	}
 
@@ -104,33 +109,77 @@ public class Helper extends Galgje {
 	 * 
 	 * @return poging dit is een geldigen letter van het alfabet
 	 */
-	public String pogingVanSpeler() {
+	private String pogingVanSpeler() {
+		
 		boolean pogingGeldig = false;
-		try {
+//		try {
 			do {
 
 				poging = sc.next();
 
 				poging = poging.toLowerCase();
-				for (String letter : geldigenLetters) {
-					if (poging.equalsIgnoreCase(letter)) {
-						pogingGeldig = true;
-						break;
-					} else {
-						pogingGeldig = false;
-
-					}
-				}
+				pogingGeldig=isPogingGeldig(poging);
+//				for (String letter : geldigenLetters) {
+//					if (poging.equalsIgnoreCase(letter)) {
+//						pogingGeldig = true;
+//						break;
+//					} else {
+//						pogingGeldig = false;
+//
+//					}
+//				}
 				if (pogingGeldig == false) {
 					System.out.println("input is geen geldigen letter vul in een letter");
 				}
 
 			} while (pogingGeldig == false);
-		} catch (Exception e) {
-			System.out.println("fouten input");
-		}
+//		} catch (Exception e) {
+//			System.out.println("fouten input");
+//		}
 		return poging;
 	}
+	private boolean isPogingGeldig(String poging) {
+		boolean pogingGeldig = false;
+		for (String letter : geldigenLetters) {
+			if (poging.equalsIgnoreCase(letter)) {
+				pogingGeldig = true;
+				break;
+			} else {
+				pogingGeldig = false;
+
+			}
+		}
+		return pogingGeldig;
+		
+	}
+	public int isPogingAllGeprobeert(int foutenPoging) {
+		
+		do {
+//			tekenign van galgje om levens te laten zien
+			tekenignVanLevens(foutenPoging);
+
+//			System.out.println("je hebt " + foutenPoging + " fouten");
+			System.out.println("vul in een letter");
+			poging = pogingVanSpeler();
+//			
+
+			if (geprobeerdenLetters.contains(poging)) {
+				foutenPoging = foutenPogingTeller(foutenPoging);
+				feedbackVanPoging();
+			}
+			
+
+		} while (geprobeerdenLetters.contains(poging) && foutenPoging < 10);
+
+		geprobeerdenLetters.add(poging);
+		return foutenPoging;
+	}
+	private int foutenPogingTeller(int foutenPoging) {
+		if(foutenPoging<10) {foutenPoging=foutenPoging+1;
+			}
+		return foutenPoging;
+		}
+		
 
 	/**
 	 * in dezen functie wordt er gecontrollerd of het letter dat gebruiker heeft in
@@ -142,7 +191,7 @@ public class Helper extends Galgje {
 	 * @return return foutenPoging met de niuewen waarden
 	 */
 
-	public int controllenOfLetterGoedIs(String poging, int foutenPoging) {
+	public int controllenOfLetterGoedIs(int foutenPoging) {
 		boolean zitLetterInWoord = false;
 		for (int idx = 0; idx < letterVanWoord.length; idx = idx + 1) {
 			if (letterVanWoord[idx].equals(poging)) {
@@ -157,7 +206,7 @@ public class Helper extends Galgje {
 				}
 			}
 		} else {
-			foutenPoging = foutenPoging + 1;
+			foutenPoging = foutenPogingTeller(foutenPoging);
 		}
 		return foutenPoging;
 
@@ -192,5 +241,13 @@ public class Helper extends Galgje {
 			feedback = feedback + gerradenLetters[idx];
 		}
 		System.out.println(feedback);
+	}
+	public void eindControllen(int foutenPoging) {
+		if (foutenPoging == 12) {
+			System.out.println("je hebt gewonnen");
+		} else {
+			tekenignVanLevens(foutenPoging);
+			System.out.println("je hebt verloren");
+		}
 	}
 }
